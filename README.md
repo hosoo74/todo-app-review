@@ -16,10 +16,13 @@
 | | 로컬 모드 | Supabase 모드 |
 |---|---|---|
 | 실행 | `npm run start:local` | `npm start` |
-| 주소 | http://localhost:3101 | http://localhost:3100 |
+| 주소 | `localhost:3101` | `localhost:3100` |
 | 저장 위치 | 내 컴퓨터 `todo.db` (SQLite) | Supabase PostgreSQL |
 | 로그인 | 없음 | 이메일 + 비밀번호 (Supabase Auth) |
 | 화면 표시 | `로컬 SQLite (todo.db)` 배지 | `Supabase 클라우드` 배지 |
+
+> 위 주소는 인터넷 주소가 아니라 **내 컴퓨터에서 서버를 켰을 때만 열리는 주소** 입니다 (`localhost` = 지금 이 컴퓨터).
+> 저장소에서 눌러도 열리지 않으며, 아래 [실행 방법](#실행-방법)대로 서버를 켠 뒤 브라우저 주소창에 입력하세요. 실제로 작동한 모습은 [작동 화면](#작동-화면)의 캡처로 확인할 수 있습니다.
 
 ## 작동 화면
 
@@ -92,13 +95,13 @@ RPC  create_todo         -> 401 42501 permission denied for function create_todo
 
 1. Node.js 22.13 이상, `npm install`
 2. `.env.example` 을 복사해 `.env` 를 만들고 값 채우기 (`.env` 는 git 에 올리지 않음)
-3. 로컬 모드: `npm run start:local` → http://localhost:3101
+3. 로컬 모드: `npm run start:local` → 브라우저에서 `localhost:3101`
 4. Supabase 모드 (처음 한 번 준비)
    1. Supabase 대시보드 → SQL Editor 에서 [`supabase/schema.sql`](supabase/schema.sql) 실행
    2. [`supabase/check.sql`](supabase/check.sql) 실행 → 세 표 모두 `rls_on = true`, `anon_can_read = false`
    3. `.env` 의 `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`(Publishable key) 채우기
    4. Authentication → URL Configuration → Site URL 을 `http://localhost:3100` 으로
-   5. `npm start` → http://localhost:3100 에서 회원가입·로그인
+   5. `npm start` → 브라우저에서 `localhost:3100` 을 열고 회원가입·로그인
 
 ## 구조와 보안
 
