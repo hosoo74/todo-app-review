@@ -1,0 +1,20 @@
+{
+  "name": "local-todo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Todo 앱: 로컬 SQLite 모드 + Supabase(로그인·RLS) 모드",
+  "scripts": {
+    "start": "node server.js",
+    "start:local": "node server-local.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0"
+  }
+}

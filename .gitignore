@@ -1,0 +1,19 @@
+# 의존성
+node_modules/
+
+# 비밀값·설정
+.env
+.env.*
+!.env.example
+
+# SQLite DB 파일과 보조 파일(WAL/SHM/저널)
+todo.db
+todo.db-wal
+todo.db-shm
+todo.db-journal
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3

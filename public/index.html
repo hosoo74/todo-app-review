@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 할 일</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <p id="boot" class="status">불러오는 중…</p>
+
+    <!-- 로그인 / 회원가입 -->
+    <section id="auth-view" hidden>
+      <h1>내 할 일</h1>
+      <form id="auth-form" class="card auth-form" novalidate>
+        <h2 id="auth-title">로그인</h2>
+        <label class="field">
+          <span>이메일</span>
+          <input id="email" type="email" autocomplete="email" required>
+        </label>
+        <label class="field">
+          <span>비밀번호 (6자 이상)</span>
+          <input id="password" type="password" autocomplete="current-password" minlength="6" required>
+        </label>
+        <p id="auth-error" class="error" role="alert"></p>
+        <p id="auth-info" class="info" role="status"></p>
+        <button type="submit" id="auth-submit" class="primary">로그인</button>
+        <p class="switch">
+          <span id="auth-switch-text">계정이 없나요?</span>
+          <button type="button" id="auth-switch" class="link">회원가입</button>
+        </p>
+      </form>
+    </section>
+
+    <!-- 할 일 -->
+    <section id="app-view" hidden>
+      <header class="top">
+        <h1>내 할 일</h1>
+        <div class="who">
+          <span id="mode-badge" class="badge"></span>
+          <span id="user-email"></span>
+          <button type="button" id="logout">로그아웃</button>
+        </div>
+      </header>
+      <p id="server-info" class="server-info"></p>
+
+      <form id="add-form" class="card add-form" novalidate>
+        <input id="title" type="text" placeholder="할 일을 입력하세요" maxlength="200" autocomplete="off" required>
+        <div class="row">
+          <label class="field">
+            <span>마감일</span>
+            <input id="due" type="date">
+          </label>
+          <label class="field grow">
+            <span>태그 (쉼표로 구분)</span>
+            <input id="tags" type="text" placeholder="예: 회사, 집" autocomplete="off">
+          </label>
+        </div>
+        <textarea id="memo" rows="2" placeholder="메모 (선택)" maxlength="2000"></textarea>
+        <div class="row end">
+          <p id="form-error" class="error" role="alert"></p>
+          <button type="submit" class="primary">추가</button>
+        </div>
+      </form>
+
+      <section class="toolbar">
+        <div class="seg" role="tablist" aria-label="보기">
+          <button type="button" data-view="all" class="active" role="tab">전체</button>
+          <button type="button" data-view="today" role="tab">오늘</button>
+        </div>
+        <input id="search" type="search" placeholder="검색 (제목·메모)" autocomplete="off">
+      </section>
+
+      <div id="tag-bar" class="tag-bar"></div>
+
+      <p id="status" class="status" role="status"></p>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
